@@ -2063,3 +2063,98 @@ html:not(.js) .hstep__name {
 .consents .consent {
   margin-top: 2px;
 }
+
+/* ---------- signup as one grouped card (role → e-mail → consents → submit) ---------- */
+.signup__form {
+  padding: clamp(18px, 2.4vw, 26px);
+  border-radius: 28px;
+  background: var(--white);
+  box-shadow:
+    0 0 0 1px var(--ink-08),
+    0 1px 2px rgba(5, 8, 20, 0.05),
+    0 18px 40px -22px rgba(17, 18, 20, 0.3);
+  text-align: left;
+}
+.signup__step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink);
+}
+.signup__num {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--purple);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.signup__form .roles {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+.signup__form .roles legend {
+  float: none;
+  line-height: normal;
+}
+.roles__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.signup__form .role span {
+  background: var(--cream);
+}
+.signup__group {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ink-08);
+}
+.signup__form .signup__field {
+  padding: 0 18px;
+  border-radius: 16px;
+  background: var(--cream);
+  box-shadow: inset 0 0 0 1px var(--ink-12);
+}
+.signup__form .signup__field:focus-within {
+  background: var(--white);
+  box-shadow: 0 0 0 2px var(--purple);
+}
+.signup__form .signup__field.is-error {
+  box-shadow: 0 0 0 2px #c2264b;
+}
+.signup__form .signup__input {
+  height: 52px;
+}
+.signup__form .signup__org input {
+  border-radius: 16px;
+  background: var(--cream);
+}
+.signup__form .consents {
+  margin-top: 14px;
+}
+.signup__submit {
+  width: 100%;
+  justify-content: space-between;
+  height: 54px;
+  margin-top: 18px;
+  padding-left: 24px;
+}
+.closing__form .signup__note,
+.closing__form .signup__msg {
+  text-align: left;
+}
+@media (max-width: 440px) {
+  .signup__form .signup__field {
+    padding: 0 14px;
+  }
+}

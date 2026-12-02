@@ -64,18 +64,19 @@
         <div class="hero__form" style="--i:4">
         <div class="signup" data-signup>
           <form class="signup__form" novalidate aria-label="Påmelding til testlisten" action="javascript:void(0)">
-            <div class="signup__field">
-              <label class="sr-only" for="hero-email">E-post</label>
-              <input class="signup__input" id="hero-email" type="email" name="EMAIL" autocomplete="email" inputmode="email" required placeholder="E-postadressen din" aria-describedby="hero-msg hero-note">
-              <button class="signup__btn" type="submit"><span>Meld meg på</span><span class="signup__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
-            </div>
             <fieldset class="roles">
-              <legend class="mono">jeg er<i>:</i></legend>
-              <label class="role"><input type="radio" name="ROLLE" value="elev"><span>Elev</span></label><label class="role"><input type="radio" name="ROLLE" value="student"><span>Student</span></label><label class="role"><input type="radio" name="ROLLE" value="forelder"><span>Forelder</span></label><label class="role"><input type="radio" name="ROLLE" value="partner"><span>Partner</span></label><label class="role"><input type="radio" name="ROLLE" value="annet"><span>Annet</span></label>
+              <legend class="signup__step"><span class="signup__num" aria-hidden="true">1</span>Jeg er</legend>
+              <div class="roles__list"><label class="role"><input type="radio" name="ROLLE" value="elev"><span>Elev</span></label><label class="role"><input type="radio" name="ROLLE" value="student"><span>Student</span></label><label class="role"><input type="radio" name="ROLLE" value="forelder"><span>Forelder</span></label><label class="role"><input type="radio" name="ROLLE" value="partner"><span>Partner</span></label><label class="role"><input type="radio" name="ROLLE" value="annet"><span>Annet</span></label></div>
             </fieldset>
-            <div class="signup__org">
+            <div class="signup__group">
+              <label class="signup__step" for="hero-email"><span class="signup__num" aria-hidden="true">2</span>E-postadressen din</label>
+              <div class="signup__field">
+                <input class="signup__input" id="hero-email" type="email" name="EMAIL" autocomplete="email" inputmode="email" required placeholder="navn@eksempel.no" aria-describedby="hero-msg hero-note">
+              </div>
+              <div class="signup__org">
               <label class="sr-only" for="hero-org">Virksomhet</label>
               <input id="hero-org" type="text" name="VIRKSOMHET" autocomplete="organization" placeholder="Virksomhet (valgfritt)" maxlength="120">
+            </div>
             </div>
             <div class="consents">
               <label class="consent" for="hero-age">
@@ -87,6 +88,7 @@
                 <span>Ja, jeg vil ha e-post fra student: om lanseringen og invitasjon til å teste appen.</span>
               </label>
             </div>
+            <button class="signup__btn signup__submit" type="submit"><span>Meld meg på</span><span class="signup__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
             <input type="hidden" name="KILDE" value="landingsside-hero">
             <div class="signup__hp" aria-hidden="true"><label>Ikke fyll ut dette feltet<input type="text" name="nettsted" tabindex="-1" autocomplete="off" value=""></label></div>
             <p class="signup__msg" id="hero-msg" role="alert"></p>
@@ -333,18 +335,19 @@
       <div class="closing__form" data-reveal style="--i:1">
         <div class="signup" data-signup>
           <form class="signup__form" novalidate aria-label="Påmelding til testlisten" action="javascript:void(0)">
-            <div class="signup__field">
-              <label class="sr-only" for="closing-email">E-post</label>
-              <input class="signup__input" id="closing-email" type="email" name="EMAIL" autocomplete="email" inputmode="email" required placeholder="E-postadressen din" aria-describedby="closing-msg closing-note">
-              <button class="signup__btn" type="submit"><span>Meld meg på</span><span class="signup__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
-            </div>
             <fieldset class="roles">
-              <legend class="mono">jeg er<i>:</i></legend>
-              <label class="role"><input type="radio" name="ROLLE" value="elev"><span>Elev</span></label><label class="role"><input type="radio" name="ROLLE" value="student"><span>Student</span></label><label class="role"><input type="radio" name="ROLLE" value="forelder"><span>Forelder</span></label><label class="role"><input type="radio" name="ROLLE" value="partner"><span>Partner</span></label><label class="role"><input type="radio" name="ROLLE" value="annet"><span>Annet</span></label>
+              <legend class="signup__step"><span class="signup__num" aria-hidden="true">1</span>Jeg er</legend>
+              <div class="roles__list"><label class="role"><input type="radio" name="ROLLE" value="elev"><span>Elev</span></label><label class="role"><input type="radio" name="ROLLE" value="student"><span>Student</span></label><label class="role"><input type="radio" name="ROLLE" value="forelder"><span>Forelder</span></label><label class="role"><input type="radio" name="ROLLE" value="partner"><span>Partner</span></label><label class="role"><input type="radio" name="ROLLE" value="annet"><span>Annet</span></label></div>
             </fieldset>
-            <div class="signup__org">
+            <div class="signup__group">
+              <label class="signup__step" for="closing-email"><span class="signup__num" aria-hidden="true">2</span>E-postadressen din</label>
+              <div class="signup__field">
+                <input class="signup__input" id="closing-email" type="email" name="EMAIL" autocomplete="email" inputmode="email" required placeholder="navn@eksempel.no" aria-describedby="closing-msg closing-note">
+              </div>
+              <div class="signup__org">
               <label class="sr-only" for="closing-org">Virksomhet</label>
               <input id="closing-org" type="text" name="VIRKSOMHET" autocomplete="organization" placeholder="Virksomhet (valgfritt)" maxlength="120">
+            </div>
             </div>
             <div class="consents">
               <label class="consent" for="closing-age">
@@ -356,6 +359,7 @@
                 <span>Ja, jeg vil ha e-post fra student: om lanseringen og invitasjon til å teste appen.</span>
               </label>
             </div>
+            <button class="signup__btn signup__submit" type="submit"><span>Meld meg på</span><span class="signup__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
             <input type="hidden" name="KILDE" value="landingsside-closing">
             <div class="signup__hp" aria-hidden="true"><label>Ikke fyll ut dette feltet<input type="text" name="nettsted" tabindex="-1" autocomplete="off" value=""></label></div>
             <p class="signup__msg" id="closing-msg" role="alert"></p>
