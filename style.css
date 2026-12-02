@@ -2160,5 +2160,5 @@ html:not(.js) .hstep__name {
 }
 
 /* Hero eyebrow: larger and bolder */
-.hero__eyebrow { font-size: clamp(15px, 1.2vw, 16px); font-weight: 700; }
+.hero__eyebrow { font-size: clamp(1rem, 0.85rem + 0.45vw, 1.25rem); font-weight: 700; }
 .hero__eyebrow b, .hero__eyebrow i { font-weight: 800; }
