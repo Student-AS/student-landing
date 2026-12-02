@@ -15,7 +15,7 @@
      doubleOptIn  true shows "check your e-mail" after sign-up.
      ------------------------------------------------------------------ */
   const CONFIG = {
-    endpoint: '',
+    endpoint: 'https://8dedc6ea.sibforms.com/serve/MUIFAEFANQrWtmhuZeVT-dB2KGkaKDDu89Vcr7c0w9TFBml_NMdoTYuLWqEVRv0vGrDq-G02k342Z4Xb1AVFOijzGousF6gbdf-9elvfCwOm6-b4vN5EanhoQaAngV45l5Q80nuf3t8OslSw8a1OtjCN1lXPfg4Ipu2XCFcnxxQ_6E6Z_OxsWwOx7d5QBPg53_6dJcsI_hiX8lytDQ==',
     mode: 'form',
     doubleOptIn: true,
   };
@@ -727,6 +727,10 @@
           if (!res.ok) throw new Error('HTTP ' + res.status);
           succeed(false);
         } else {
+          // Brevo form: needs its own consent field, honeypot and locale
+          data.set('OPT_IN', '1');
+          data.set('email_address_check', '');
+          data.set('locale', 'en');
           await fetch(CONFIG.endpoint, { method: 'POST', body: data, mode: 'no-cors' });
           succeed(false);
         }
