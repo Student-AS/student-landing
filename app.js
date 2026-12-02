@@ -6,7 +6,8 @@
      Sign-up configuration
      endpoint  Empty = preview mode: nothing is sent or stored, and the
                confirmation says so. Set it to the address that receives
-               the form (fields EMAIL, ROLLE, VIRKSOMHET, SAMTYKKE, KILDE).
+               the form (fields EMAIL, ROLLE, VIRKSOMHET, SAMTYKKE, KILDE;
+               in form mode they are also sent as Brevo ROLE, COMPANY, SOURCE).
      mode      'form'  posts the fields to a hosted e-mail-platform form
                        (for example a Brevo form address). The answer
                        cannot be read from another domain, so a sent
@@ -731,6 +732,10 @@
           data.set('OPT_IN', '1');
           data.set('email_address_check', '');
           data.set('locale', 'en');
+          // our field names → the Brevo attributes ROLE, COMPANY, SOURCE
+          data.set('ROLE', data.get('ROLLE') || '');
+          data.set('COMPANY', data.get('VIRKSOMHET') || '');
+          data.set('SOURCE', data.get('KILDE') || '');
           await fetch(CONFIG.endpoint, { method: 'POST', body: data, mode: 'no-cors' });
           succeed(false);
         }
