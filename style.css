@@ -13,7 +13,7 @@
 @font-face {
   font-family: 'Geist Mono';
   src: url('./assets/fonts/GeistMono-Variable.woff2') format('woff2');
-  font-weight: 400 600;
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -2158,3 +2158,7 @@ html:not(.js) .hstep__name {
     padding: 0 14px;
   }
 }
+
+/* Hero eyebrow: larger and bolder */
+.hero__eyebrow { font-size: clamp(15px, 1.2vw, 16px); font-weight: 700; }
+.hero__eyebrow b, .hero__eyebrow i { font-weight: 800; }
