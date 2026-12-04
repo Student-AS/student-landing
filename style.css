@@ -2163,7 +2163,8 @@ html:not(.js) .hstep__name {
 .hero__eyebrow { font-size: clamp(1rem, 0.85rem + 0.45vw, 1.25rem); font-weight: 700; }
 .hero__eyebrow b, .hero__eyebrow i { font-weight: 800; }
 
-   Survey + MacBook Neo draw
+/* ==========================================================================
+   Survey
    ========================================================================== */
 .hero__draw {
   display: inline-flex;
