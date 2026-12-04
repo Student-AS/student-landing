@@ -747,14 +747,17 @@
     });
   });
 
-  /* ---------------- survey + MacBook Neo draw ----------------
+  /* ---------------- survey ----------------
      Sent to the same Brevo form as the sign-up. That form only has the
      fields EMAIL, ROLE, COMPANY and SOURCE, so the answers are packed:
-       ROLE     the answer to question 1 (elev, student, annet)
-       SOURCE   "undersokelse;b=…;u=…;d=…;f=…;t=…;p=…" (codes, max 200 chars)
-       COMPANY  "onske: …" the free-text wish (max 200 chars)
+       ROLE     question 1 (vg3, vg12, st1, st2, ann)
+       SOURCE   "us2;by=…;fl=…;si=…;va=…;br=…;me=…;mi=…;hi=…;ka=…;pr=…"
+                (short codes, see value="" in index.html; multi = a+b)
+       COMPANY  "historie: …" the free-text story (max 200 chars)
      The SV_* fields are sent as well, so they are stored on their own as
      soon as matching attributes are added to the Brevo form.
+     Option order is shuffled per visitor (except data-fixed options such
+     as "Annet" and "Vet ikke") to avoid order bias.
      ------------------------------------------------------------------ */
   const survey = $('[data-survey]');
   if (survey) {
@@ -769,9 +772,25 @@
     const email = $('#sv-email', survey);
     const age = $('#sv-age', survey);
     const consent = $('#sv-ok', survey);
-    const terms = $('#sv-terms', survey);
+    const talk = $('#sv-talk', survey);
     const done = $('.survey__done', survey);
     let cur = 0;
+
+    // shuffle options, keep data-fixed ones last
+    const shuffle = (list) => {
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      return list;
+    };
+    $$('[data-shuffle]', survey).forEach((box) => {
+      const kids = Array.from(box.children);
+      const fixed = kids.filter((k) => k.hasAttribute('data-fixed'));
+      shuffle(kids.filter((k) => !k.hasAttribute('data-fixed'))).concat(fixed).forEach((k) => box.appendChild(k));
+    });
+    const md = $('.md', survey);
+    if (md) shuffle(Array.from(md.children)).forEach((k) => md.appendChild(k));
 
     const values = (name) => $$('input[name="' + name + '"]:checked', form).map((i) => i.value);
     const clear = () => {
@@ -784,11 +803,9 @@
       stepEls.forEach((s, k) => s.classList.toggle('is-active', k === i));
       const n = stepEls.length;
       count.textContent = i + 1 + ' av ' + n;
-      bar.parentNode.style.setProperty('--p', ((i + 1) / n).toFixed(3));
       bar.style.setProperty('--p', ((i + 1) / n).toFixed(3));
       back.hidden = i === 0;
-      const last = i === n - 1;
-      nextLabel.textContent = last ? 'Bli med i trekningen' : 'Neste';
+      nextLabel.textContent = i === n - 1 ? 'Send svarene' : 'Neste';
       if (focus) {
         const q = $('.sv-q', stepEls[i]);
         q.setAttribute('tabindex', '-1');
@@ -797,66 +814,82 @@
         if (top < 70) window.scrollBy({ top: top - 100, behavior: RM ? 'auto' : 'smooth' });
       }
     };
+    const advanceSoon = (s) => {
+      if (RM) return;
+      setTimeout(() => {
+        if (stepEls[cur] === s && cur < stepEls.length - 1 && validStep(true)) show(cur + 1, true);
+      }, 340);
+    };
 
-    // ranking: number the picks in the order they are tapped, cap at data-max
-    const order = {};
     stepEls.forEach((s) => {
       const name = s.dataset.name;
       const max = parseInt(s.dataset.max || '0', 10);
-      const rank = s.hasAttribute('data-rank');
-      if (!name) return;
-      order[name] = [];
       s.addEventListener('change', (e) => {
         clear();
         const inp = e.target;
+        if (s.hasAttribute('data-maxdiff')) {
+          // the same item cannot be both most and least useful
+          const other = inp.name === 'SV_MEST' ? 'SV_MINST' : 'SV_MEST';
+          $$('input[name="' + other + '"]', s).forEach((b) => {
+            b.disabled = b.value === inp.value;
+            if (b.disabled) b.checked = false;
+          });
+          if (values('SV_MEST').length && values('SV_MINST').length) advanceSoon(s);
+          return;
+        }
+        if (!name) return;
         if (inp.type === 'checkbox') {
-          const list = order[name];
-          const at = list.indexOf(inp.value);
-          if (inp.checked && at < 0) list.push(inp.value);
-          if (!inp.checked && at > -1) list.splice(at, 1);
-          if (rank) {
+          const box = inp.closest('.sv-opt');
+          // an exclusive choice ("Ingen av disse", "Vet ikke") clears the rest, and the other way round
+          if (inp.checked && box.hasAttribute('data-fixed') && /^(ing|vet)$/.test(inp.value)) {
             $$('input', s).forEach((b) => {
-              const k = list.indexOf(b.value);
-              const sp = b.nextElementSibling;
-              if (k > -1) sp.setAttribute('data-rank', k + 1);
-              else sp.removeAttribute('data-rank');
+              if (b !== inp) b.checked = false;
+            });
+          } else if (inp.checked) {
+            $$('.sv-opt[data-fixed] input', s).forEach((b) => {
+              if (/^(ing|vet)$/.test(b.value)) b.checked = false;
             });
           }
           if (max) {
-            const full = list.length >= max;
+            const full = values(name).length >= max;
             $$('input', s).forEach((b) => {
               b.disabled = full && !b.checked;
             });
           }
-        } else if (inp.type === 'radio' && !RM) {
-          // single choice: move on by itself after a short beat
-          setTimeout(() => {
-            if (stepEls[cur] === s && cur < stepEls.length - 1) show(cur + 1, true);
-          }, 320);
+        } else if (inp.type === 'radio') {
+          advanceSoon(s);
         }
       });
     });
 
-    const validStep = () => {
+    const validStep = (quiet) => {
       const s = stepEls[cur];
       if (s.hasAttribute('data-final')) return true;
+      if (s.hasAttribute('data-maxdiff')) {
+        if (values('SV_MEST').length && values('SV_MINST').length) return true;
+        if (!quiet) msg.textContent = 'Velg én «Mest» og én «Minst».';
+        return false;
+      }
       const min = parseInt(s.dataset.min || '0', 10);
-      const got = values(s.dataset.name).length;
-      if (got >= min) return true;
-      msg.textContent = min === 3 ? 'Velg tre, i den rekkefølgen du vil.' : 'Velg et svar for å gå videre.';
+      if (values(s.dataset.name).length >= min) return true;
+      if (!quiet) msg.textContent = 'Velg et svar for å gå videre.';
       return false;
     };
 
     const pack = () => {
-      const f = (n, sep) => (n === 'SV_FUNKSJONER' ? order[n] : values(n)).join(sep || '+');
+      const f = (n) => values(n).join('+');
       return [
-        'undersokelse',
-        'b=' + f('SV_BY'),
-        'u=' + f('SV_UTFORDRING'),
-        'd=' + f('SV_I_DAG'),
-        'f=' + f('SV_FUNKSJONER', '>'),
-        't=' + f('SV_TRYGGHET'),
-        'p=' + f('SV_BETALING'),
+        'us2',
+        'by=' + f('SV_BY'),
+        'fl=' + f('SV_FLYTT'),
+        'si=' + f('SV_SIST'),
+        'va=' + f('SV_VANSKELIG'),
+        'br=' + f('SV_BRUKT'),
+        'me=' + f('SV_MEST'),
+        'mi=' + f('SV_MINST'),
+        'hi=' + f('SV_HINDER'),
+        'ka=' + f('SV_KANAL'),
+        'pr=' + (talk.checked ? 'ja' : 'nei'),
       ].join(';').slice(0, 200);
     };
 
@@ -872,7 +905,7 @@
       clear();
       if (cur > 0) show(cur - 1, true);
     });
-    [email, age, consent, terms].forEach((n) => n.addEventListener('input', clear));
+    [email, age, consent].forEach((n) => n.addEventListener('input', clear));
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -883,20 +916,20 @@
       }
       const addr = email.value.trim();
       if (!EMAIL_RE.test(addr)) return fail(addr ? 'Skriv inn en gyldig e-postadresse.' : 'Skriv inn e-postadressen din.', email);
-      if (!age.checked) return fail('Du må være 16 år eller eldre for å være med.', age);
-      if (!consent.checked) return fail('Kryss av for at du vil ha e-post fra oss. Vinneren kontaktes på e-post.', consent);
-      if (!terms.checked) return fail('Du må godta vilkårene for å være med i trekningen.', terms);
+      if (!age.checked) return fail('Du må være 16 år eller eldre for å svare.', age);
+      if (!consent.checked) return fail('Kryss av for at du vil ha e-post fra oss, ellers kan vi ikke lagre svarene.', consent);
 
-      const wish = ($('#sv-wish', survey).value || '').trim();
+      const story = ($('#sv-story', survey).value || '').trim();
       const data = new FormData();
       data.set('EMAIL', addr);
       data.set('ROLE', values('SV_ROLLE')[0] || '');
       data.set('SOURCE', pack());
-      data.set('COMPANY', wish ? ('onske: ' + wish).slice(0, 200) : '');
-      ['SV_ROLLE', 'SV_BY', 'SV_UTFORDRING', 'SV_I_DAG', 'SV_TRYGGHET', 'SV_BETALING'].forEach((n) => data.set(n, values(n).join(', ')));
-      data.set('SV_FUNKSJONER', order.SV_FUNKSJONER.join(', '));
-      data.set('SV_ONSKE', wish);
-      data.set('KONKURRANSE', 'macbook-neo-2027');
+      data.set('COMPANY', story ? ('historie: ' + story).slice(0, 200) : '');
+      ['SV_ROLLE', 'SV_BY', 'SV_FLYTT', 'SV_SIST', 'SV_VANSKELIG', 'SV_BRUKT', 'SV_MEST', 'SV_MINST', 'SV_HINDER', 'SV_KANAL'].forEach((n) =>
+        data.set(n, values(n).join(', '))
+      );
+      data.set('SV_HISTORIE', story);
+      data.set('SV_PRAT', talk.checked ? 'ja' : 'nei');
       const hp = $('input[name="nettsted"]', form).value;
 
       next.setAttribute('aria-busy', 'true');
