@@ -960,6 +960,98 @@
     show(0, false);
   }
 
+  /* ---------------- ambassador application ----------------
+     Sent to the same Brevo form as the sign-up. That form only has the
+     fields EMAIL, ROLE, COMPANY and SOURCE, so the application is packed:
+       ROLE     "ambassador"
+       COMPANY  "ambassadør: <navn> · <studiested>" (max 200 chars)
+       SOURCE   "amb1: <hvorfor>" (max 200 chars)
+     The AMB_* fields are sent as well, so they are stored on their own as
+     soon as matching attributes are added to the Brevo form.
+     ------------------------------------------------------------------ */
+  const amb = $('[data-amb]');
+  if (amb) {
+    const form = $('form', amb);
+    const msg = $('[data-amb-msg]', amb);
+    const btn = $('.amb__submit', amb);
+    const done = $('.amb__done', amb);
+    const name = $('#amb-name', amb);
+    const school = $('#amb-school', amb);
+    const email = $('#amb-email', amb);
+    const why = $('#amb-why', amb);
+    const student = $('#amb-student', amb);
+    const consent = $('#amb-ok', amb);
+    const all = [name, school, email, why, student, consent];
+    const holder = (n) => n.closest('.amb__field') || n.closest('.consent');
+
+    const clear = () => {
+      msg.textContent = '';
+      all.forEach((n) => {
+        holder(n).classList.remove('is-error');
+        n.removeAttribute('aria-invalid');
+      });
+    };
+    const fail = (text, node) => {
+      msg.textContent = text;
+      holder(node).classList.add('is-error');
+      node.setAttribute('aria-invalid', 'true');
+      node.focus();
+    };
+    all.forEach((n) => n.addEventListener('input', clear));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clear();
+      const who = name.value.trim();
+      const where = school.value.trim();
+      const addr = email.value.trim();
+      const text = why.value.trim();
+      if (!who) return fail('Skriv inn navnet ditt.', name);
+      if (!where) return fail('Skriv inn hvor du studerer.', school);
+      if (!EMAIL_RE.test(addr)) return fail(addr ? 'Skriv inn en gyldig e-postadresse.' : 'Skriv inn e-postadressen din.', email);
+      if (!text) return fail('Skriv kort hvorfor du vil bli ambassadør.', why);
+      if (!student.checked) return fail('Du må studere nå og være 16 år eller eldre for å søke.', student);
+      if (!consent.checked) return fail('Kryss av for at du vil ha e-post fra oss, ellers kan vi ikke svare på søknaden.', consent);
+
+      const data = new FormData();
+      data.set('EMAIL', addr);
+      data.set('ROLE', 'ambassador');
+      data.set('COMPANY', ('ambassadør: ' + who + ' · ' + where).slice(0, 200));
+      data.set('SOURCE', ('amb1: ' + text).slice(0, 200));
+      data.set('AMB_NAVN', who);
+      data.set('AMB_STUDIESTED', where);
+      data.set('AMB_HVORFOR', text);
+      const hp = $('input[name="nettsted"]', form).value;
+
+      btn.setAttribute('aria-busy', 'true');
+      try {
+        if (hp) {
+          // honeypot filled: silently drop
+        } else if (!CONFIG.endpoint) {
+          await new Promise((r) => setTimeout(r, 650));
+          $('[data-amb-done-title]', amb).textContent = 'Forhåndsvisning.';
+          $('[data-amb-done-text]', amb).textContent = 'Skjemaet er ikke koblet til, så ingenting er lagret.';
+        } else if (CONFIG.mode === 'api') {
+          const res = await fetch(CONFIG.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          $('[data-amb-done-title]', amb).textContent = 'Takk for søknaden.';
+          $('[data-amb-done-text]', amb).textContent = 'Vi tar kontakt på e-post.';
+        } else {
+          data.set('OPT_IN', '1');
+          data.set('email_address_check', '');
+          data.set('locale', 'en');
+          await fetch(CONFIG.endpoint, { method: 'POST', body: data, mode: 'no-cors' });
+        }
+        amb.classList.add('is-done');
+        done.focus({ preventScroll: true });
+      } catch (err) {
+        msg.textContent = 'Noe gikk galt. Prøv igjen om litt.';
+      } finally {
+        btn.removeAttribute('aria-busy');
+      }
+    });
+  }
+
   /* "Bli partner": preselect the role in the closing form */
   $$('[data-pick-role]').forEach((a) => {
     a.addEventListener('click', () => {

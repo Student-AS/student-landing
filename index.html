@@ -620,6 +620,83 @@
     </div>
   </section>
 
+  <!-- ============ Ambassador ============ -->
+  <section class="amb on-ink" id="ambassador" aria-labelledby="amb-title">
+    <div class="wrap amb__grid">
+      <div class="amb__intro">
+        <p class="eyebrow mono" data-reveal><b>ambassadør</b><i>:</i> for deg som studerer nå</p>
+        <h2 class="h2" id="amb-title" data-lines>
+          <span class="line"><span class="line__in" style="--i:0">Bli ambassadør</span></span>
+          <span class="line"><span class="line__in is-muted" style="--i:1">for student:</span></span>
+        </h2>
+        <p class="amb__lede" data-reveal style="--i:1">Studerer du ved et universitet eller en høyskole? Vær med og gjør student: kjent der du studerer.</p>
+        <ul class="amb__perks" role="list">
+          <li class="has-goodie" data-reveal style="--i:0"><span class="mono">01</span><div><h3>Goodiebag</h3><p>En pakke fra oss til deg som ambassadør.</p></div>
+            <div class="goodie" aria-hidden="true">
+              <div class="goodie__float">
+                <div class="goodie__bag">
+                  <span class="goodie__face goodie__face--back"><i class="goodie__handle"></i></span>
+                  <span class="goodie__item goodie__item--card"><b></b><b></b></span>
+                  <span class="goodie__item goodie__item--disc"></span>
+                  <span class="goodie__face goodie__face--left"></span>
+                  <span class="goodie__face goodie__face--right"></span>
+                  <span class="goodie__face goodie__face--bottom"></span>
+                  <span class="goodie__face goodie__face--front"><i class="goodie__handle"></i><em>student<b>:</b></em></span>
+                </div>
+              </div>
+              <span class="goodie__shadow"></span>
+            </div>
+          </li>
+          <li data-reveal style="--i:1"><span class="mono">02</span><div><h3>Merch</h3><p>student:-merch du kan bruke på campus.</p></div></li>
+          <li data-reveal style="--i:2"><span class="mono">03</span><div><h3>Fordeler i appen</h3><p>Egne fordeler du kan bruke i appen når den lanseres.</p></div></li>
+        </ul>
+      </div>
+      <div class="amb__card" data-amb data-reveal style="--i:1">
+        <form class="amb__form" novalidate aria-label="Søknad om å bli ambassadør" action="javascript:void(0)">
+          <h3 class="amb__formtitle">Søk om å bli ambassadør</h3>
+          <p class="amb__formhint">Det tar under ett minutt.</p>
+          <div class="amb__row">
+            <div class="amb__field">
+              <label for="amb-name">Navn</label>
+              <input id="amb-name" type="text" name="AMB_NAVN" autocomplete="name" maxlength="60" required>
+            </div>
+            <div class="amb__field">
+              <label for="amb-school">Studiested</label>
+              <input id="amb-school" type="text" name="AMB_STUDIESTED" autocomplete="off" maxlength="80" required placeholder="F.eks. UiO, NTNU eller BI">
+            </div>
+          </div>
+          <div class="amb__field">
+            <label for="amb-email">E-postadresse</label>
+            <input id="amb-email" type="email" name="EMAIL" autocomplete="email" inputmode="email" required placeholder="navn@eksempel.no">
+          </div>
+          <div class="amb__field">
+            <label for="amb-why">Hvorfor vil du bli ambassadør?</label>
+            <textarea id="amb-why" name="AMB_HVORFOR" rows="3" maxlength="180" required placeholder="Én eller to setninger holder."></textarea>
+          </div>
+          <div class="consents">
+            <label class="consent" for="amb-student">
+              <input id="amb-student" type="checkbox" name="ALDER16" value="ja" required>
+              <span>Jeg studerer nå og er 16 år eller eldre.</span>
+            </label>
+            <label class="consent" for="amb-ok">
+              <input id="amb-ok" type="checkbox" name="SAMTYKKE" value="ja" required>
+              <span>Ja, jeg vil ha e-post fra student: om søknaden, lanseringen og invitasjon til å teste appen.</span>
+            </label>
+          </div>
+          <div class="signup__hp" aria-hidden="true"><label>Ikke fyll ut dette feltet<input type="text" name="nettsted" tabindex="-1" autocomplete="off" value=""></label></div>
+          <p class="signup__msg" data-amb-msg role="alert"></p>
+          <button class="signup__btn amb__submit" type="submit"><span>Send søknad</span><span class="signup__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+          <p class="signup__note">Vi bruker opplysningene til å vurdere søknaden og kontakte deg. <a href="./personvern.html">Personvern</a></p>
+        </form>
+        <div class="amb__done" role="status" aria-live="polite" tabindex="-1">
+          <span class="signup__check"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11.5l4 4 8-9"/></svg></span>
+          <strong data-amb-done-title>Nesten ferdig.</strong>
+          <p data-amb-done-text>Vi har sendt deg en e-post. Trykk på lenken i den for å bekrefte, så er søknaden sendt. Finner du den ikke innen 5 minutter, sjekk søppelpost eller spam.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ Closing ============ -->
   <section class="closing" id="pamelding" aria-labelledby="closing-title">
     <div class="wrap">
@@ -697,6 +774,7 @@
         <li><a href="#trygghet">Trygghet</a></li>
         <li><a href="#partnere">Partnere</a></li>
         <li><a href="#undersokelse">Spørreundersøkelse</a></li>
+        <li><a href="#ambassador">Bli ambassadør</a></li>
         <li><a href="./personvern.html">Personvern</a></li>
         <li><a href="mailto:hei@student.as">Kontakt</a></li>
       </ul>
