@@ -1637,6 +1637,172 @@ html:not(.js) .hstep__name {
 .how__note {
   margin-top: clamp(28px, 3.4vw, 44px);
 }
+
+/* film: small play card under the steps, opens in a dialog */
+.how__main {
+  min-width: 0;
+}
+.film {
+  display: block;
+  width: min(100%, 400px);
+  margin-top: clamp(22px, 2.6vw, 32px);
+  color: var(--ink);
+}
+.film:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 4px;
+  border-radius: 20px;
+}
+.film__frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--cream-deep);
+  box-shadow: 0 24px 44px -30px rgba(17, 18, 20, 0.5);
+}
+.film__frame img,
+.film__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.film__video {
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+}
+.film.is-playing .film__video {
+  opacity: 1;
+}
+.film__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--purple);
+  color: #fff;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 10px 24px -10px rgba(17, 18, 20, 0.7);
+  transition:
+    transform 0.35s var(--ease-spring),
+    opacity 0.3s var(--ease-out);
+}
+.film__play svg {
+  width: 18px;
+  height: 18px;
+  margin-left: 2px;
+}
+.film:hover .film__play {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+.film__sound {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px 7px 10px;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0;
+  transition:
+    opacity 0.3s var(--ease-out),
+    background-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out);
+}
+.film__sound svg {
+  width: 14px;
+  height: 14px;
+}
+.film.is-playing .film__play {
+  opacity: 0;
+}
+.film.is-playing .film__sound {
+  opacity: 1;
+}
+.film:hover .film__sound {
+  background: var(--purple);
+  color: #fff;
+}
+.film__meta {
+  display: block;
+  margin-top: 12px;
+}
+.filmbox {
+  width: min(1120px, calc(100vw - 32px), calc((100dvh - 96px) * 16 / 9));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.filmbox::backdrop {
+  background: rgba(17, 18, 20, 0.9);
+}
+.filmbox__frame {
+  position: relative;
+}
+.filmbox__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(12px, 1.6vw, 22px);
+  background: var(--ink);
+}
+.filmbox__close {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.35s var(--ease-spring);
+}
+.filmbox__close:hover {
+  transform: scale(1.08);
+}
+.filmbox__close:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+.filmbox__close svg {
+  width: 16px;
+  height: 16px;
+}
+html:has(.filmbox[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .filmbox[open] {
+    animation: filmbox-in 0.45s var(--ease-out);
+  }
+}
+@keyframes filmbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
 @media (max-width: 900px) {
   .how__stage {
     grid-template-columns: minmax(0, 1fr);
