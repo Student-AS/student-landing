@@ -973,3 +973,20 @@
     });
   });
 })();
+/* A single accessible list is usable without script or motion. */
+(() => {
+  const section = document.querySelector('.study__schools');
+  if (!section) return;
+  const list = section.querySelector('.study__logos');
+  const copy = list.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  list.after(copy);
+  section.classList.add('is-ready');
+  const button = section.querySelector('.study__pause');
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    const paused = section.classList.toggle('is-paused');
+    button.textContent = paused ? 'Fortsett' : 'Pause';
+    button.setAttribute('aria-label', paused ? 'Fortsett å rulle logobanneret' : 'Sett logobanneret på pause');
+  });
+})();

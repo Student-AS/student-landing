@@ -85,6 +85,44 @@ body {
   padding-inline: var(--gutter);
 }
 
+/* Study destinations: an editorial spread on the same cream canvas as the hero. */
+.study { position: relative; background: var(--cream); padding-block: clamp(56px, 7vw, 104px) clamp(52px, 6vw, 88px); border-top: 1px solid var(--ink-12); }
+.study__intro { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(40px, 8vw, 128px); }
+.study .h2 { margin: 16px 0 20px; line-height: .96; }
+.study .h2 span { color: var(--purple); }
+.study__copy { max-width: 46ch; font-size: clamp(1rem, 1.4vw, 1.25rem); line-height: 1.48; }
+.study__copy + .study__copy { margin-top: 12px; color: var(--ink-64); }
+.study__destinations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 96px); margin-top: clamp(36px, 5vw, 68px); }
+.study__ideas h3 { margin-bottom: 16px; font-size: clamp(21px, 2.2vw, 32px); letter-spacing: -.035em; }
+.study__ideas > a { display: grid; grid-template-columns: minmax(75px, 1fr) 2fr auto; align-items: baseline; gap: 8px; padding-block: 20px; border-top: 1px solid var(--ink-12); }
+.study__ideas > a span { color: var(--ink-64); font-family: var(--font-mono); font-size: .8rem; }
+.study__ideas strong { font-size: clamp(20px, 2vw, 30px); letter-spacing: -.035em; }
+.study__ideas i { color: var(--purple); font-style: normal; }
+.study__ideas > a:hover strong { color: var(--purple); }
+.study__ideas p { border-top: 1px solid var(--ink-12); padding-top: 14px; color: var(--ink-64); }
+.study__ideas p a { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.study__schools { margin-top: clamp(40px, 5vw, 74px); border-block: 1px solid var(--ink-12); padding: 8px 0 18px; }
+.study__caption { min-height: 42px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.study__pause { color: var(--ink-64); min-height: 44px; font: inherit; font-size: .8rem; text-decoration: underline; text-underline-offset: .2em; }
+.study__logos { list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+.study__logos li { flex: 0 0 auto; display: grid; place-items: center; width: clamp(120px, 14vw, 200px); height: 64px; }
+.study__logos img { width: auto; height: auto; max-width: 82%; max-height: var(--logo-height); }
+@media (prefers-reduced-motion: no-preference) {
+  .study__schools.is-ready .study__window { overflow: hidden; mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent); }
+  .study__schools.is-ready .study__rail { display: flex; width: max-content; animation: study-roll 48s linear infinite; }
+  .study__schools.is-ready .study__logos { flex-wrap: nowrap; flex: none; }
+  .study__schools.is-ready .study__logos li { width: clamp(145px, 16vw, 220px); }
+  .study__schools.is-paused .study__rail { animation-play-state: paused; }
+}
+@keyframes study-roll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .study__logos[aria-hidden], .study__pause { display: none; }
+}
+@media (max-width: 720px) {
+  .study__intro, .study__destinations { grid-template-columns: 1fr; gap: 28px; }
+  .study__ideas > a { padding-block: 14px; }
+}
+
 /* ---------- shared atoms ---------- */
 
 .mono {
