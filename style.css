@@ -475,6 +475,9 @@ body {
   font-weight: 500;
   color: var(--ink-64);
 }
+.hero__sub .hero__brand {
+  color: var(--purple);
+}
 .hero__sub b {
   font-weight: 700;
   color: var(--ink);
