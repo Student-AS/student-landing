@@ -633,6 +633,76 @@
     });
   }
 
+  /* ---------------- film ----------------
+     Inline: a light, silent version starts by itself when the card is in
+     view and pauses when it is not. It is skipped for reduced motion and
+     data saver, and nothing is fetched before the card is on screen.
+     Click: the full film opens in a dialog with sound, from the same spot.
+     Without script (or without <dialog>) the link opens the video file. */
+  const filmBox = $('[data-filmbox]');
+  const filmVideo = filmBox && $('[data-film-video]', filmBox);
+  const filmInline = $('[data-film-inline]');
+  const filmCard = filmInline && filmInline.closest('.film');
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  const canDialog = !!(filmBox && filmVideo && typeof filmBox.showModal === 'function');
+  let filmInView = false;
+  const syncInline = () => {
+    if (!filmInline) return;
+    const run = filmInView && !document.hidden && !(canDialog && filmBox.open);
+    if (!run) {
+      filmInline.pause();
+      return;
+    }
+    if (!filmInline.getAttribute('src')) filmInline.src = filmInline.dataset.src;
+    const playing = filmInline.play();
+    if (playing && playing.catch) playing.catch(() => {});
+  };
+  const seekWhenReady = (video, t) => {
+    if (!(t > 0)) return;
+    if (video.readyState >= 1) video.currentTime = t;
+    else video.addEventListener('loadedmetadata', () => (video.currentTime = t), { once: true });
+  };
+  if (filmInline && filmCard && !RM && !saveData && 'IntersectionObserver' in window) {
+    filmInline.muted = true;
+    filmInline.addEventListener('playing', () => filmCard.classList.add('is-playing'));
+    new IntersectionObserver(
+      (entries) => {
+        filmInView = entries[entries.length - 1].isIntersecting;
+        syncInline();
+      },
+      { threshold: 0.5 }
+    ).observe(filmCard);
+    document.addEventListener('visibilitychange', syncInline);
+  }
+  if (canDialog) {
+    $$('[data-film]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+        e.preventDefault();
+        if (!filmVideo.getAttribute('src')) {
+          filmVideo.poster = filmVideo.dataset.poster;
+          filmVideo.src = link.getAttribute('href');
+        }
+        /* carry on from where the silent version was, unless it is at the end card */
+        const at = filmInline ? filmInline.currentTime : 0;
+        seekWhenReady(filmVideo, at > 1 && at < 76 ? at : 0);
+        if (!(at > 1 && at < 76) && filmVideo.readyState >= 1) filmVideo.currentTime = 0;
+        filmBox.showModal();
+        syncInline();
+        const playing = filmVideo.play();
+        if (playing && playing.catch) playing.catch(() => {});
+      });
+    });
+    filmBox.addEventListener('click', (e) => {
+      if (e.target === filmBox || e.target.closest('[data-film-close]')) filmBox.close();
+    });
+    filmBox.addEventListener('close', () => {
+      filmVideo.pause();
+      if (filmInline && filmInline.getAttribute('src') && !filmVideo.ended) seekWhenReady(filmInline, filmVideo.currentTime);
+      syncInline();
+    });
+  }
+
   /* ---------------- sign-up ---------------- */
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const pickRole = (box, value) => {
