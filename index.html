@@ -624,12 +624,12 @@
   <section class="amb on-ink" id="ambassador" aria-labelledby="amb-title">
     <div class="wrap amb__grid">
       <div class="amb__intro">
-        <p class="eyebrow mono" data-reveal><b>ambassadør</b><i>:</i> for deg som studerer nå</p>
+        <p class="eyebrow mono" data-reveal><b>ambassadør</b><i>:</i> for elever og studenter</p>
         <h2 class="h2" id="amb-title" data-lines>
           <span class="line"><span class="line__in" style="--i:0">Bli ambassadør</span></span>
           <span class="line"><span class="line__in is-muted" style="--i:1">for student:</span></span>
         </h2>
-        <p class="amb__lede" data-reveal style="--i:1">Studerer du ved et universitet eller en høyskole? Vær med og gjør student: kjent der du studerer.</p>
+        <p class="amb__lede" data-reveal style="--i:1">Går du på videregående, eller studerer du ved et universitet eller en høyskole? Vær med og gjør student: kjent på skolen eller studiestedet ditt.</p>
         <ul class="amb__perks" role="list">
           <li class="has-goodie" data-reveal style="--i:0"><span class="mono">01</span><div><h3>Goodiebag</h3><p>En pakke fra oss til deg som ambassadør.</p></div>
             <div class="goodie" aria-hidden="true">
@@ -647,7 +647,7 @@
               <span class="goodie__shadow"></span>
             </div>
           </li>
-          <li data-reveal style="--i:1"><span class="mono">02</span><div><h3>Merch</h3><p>student:-merch du kan bruke på campus.</p></div></li>
+          <li data-reveal style="--i:1"><span class="mono">02</span><div><h3>Merch</h3><p>student:-merch du kan bruke på skolen eller campus.</p></div></li>
           <li data-reveal style="--i:2"><span class="mono">03</span><div><h3>Fordeler i appen</h3><p>Egne fordeler du kan bruke i appen når den lanseres.</p></div></li>
         </ul>
       </div>
@@ -655,14 +655,18 @@
         <form class="amb__form" novalidate aria-label="Søknad om å bli ambassadør" action="javascript:void(0)">
           <h3 class="amb__formtitle">Søk om å bli ambassadør</h3>
           <p class="amb__formhint">Det tar under ett minutt.</p>
+          <fieldset class="amb__level" data-amb-level>
+            <legend>Jeg går på</legend>
+            <div class="roles__list"><label class="role"><input type="radio" name="AMB_NIVA" value="vgs"><span>Videregående</span></label><label class="role"><input type="radio" name="AMB_NIVA" value="uni"><span>Universitet eller høyskole</span></label></div>
+          </fieldset>
           <div class="amb__row">
             <div class="amb__field">
               <label for="amb-name">Navn</label>
               <input id="amb-name" type="text" name="AMB_NAVN" autocomplete="name" maxlength="60" required>
             </div>
             <div class="amb__field">
-              <label for="amb-school">Studiested</label>
-              <input id="amb-school" type="text" name="AMB_STUDIESTED" autocomplete="off" maxlength="80" required placeholder="F.eks. UiO, NTNU eller BI">
+              <label for="amb-school">Skole eller studiested</label>
+              <input id="amb-school" type="text" name="AMB_STUDIESTED" autocomplete="off" maxlength="80" required placeholder="F.eks. Elvebakken vgs eller UiO">
             </div>
           </div>
           <div class="amb__field">
@@ -676,7 +680,7 @@
           <div class="consents">
             <label class="consent" for="amb-student">
               <input id="amb-student" type="checkbox" name="ALDER16" value="ja" required>
-              <span>Jeg studerer nå og er 16 år eller eldre.</span>
+              <span>Jeg er 16 år eller eldre.</span>
             </label>
             <label class="consent" for="amb-ok">
               <input id="amb-ok" type="checkbox" name="SAMTYKKE" value="ja" required>

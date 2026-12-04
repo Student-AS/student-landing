@@ -964,7 +964,7 @@
      Sent to the same Brevo form as the sign-up. That form only has the
      fields EMAIL, ROLE, COMPANY and SOURCE, so the application is packed:
        ROLE     "ambassador"
-       COMPANY  "ambassadør: <navn> · <studiested>" (max 200 chars)
+       COMPANY  "ambassadør: <navn> · <skole/studiested> · <VGS | universitet/høyskole>" (max 200 chars)
        SOURCE   "amb1: <hvorfor>" (max 200 chars)
      The AMB_* fields are sent as well, so they are stored on their own as
      soon as matching attributes are added to the Brevo form.
@@ -981,8 +981,13 @@
     const why = $('#amb-why', amb);
     const student = $('#amb-student', amb);
     const consent = $('#amb-ok', amb);
-    const all = [name, school, email, why, student, consent];
-    const holder = (n) => n.closest('.amb__field') || n.closest('.consent');
+    const levels = $$('input[name="AMB_NIVA"]', amb);
+    const all = [...levels, name, school, email, why, student, consent];
+    const holder = (n) => n.closest('.amb__field') || n.closest('.amb__level') || n.closest('.consent');
+    const SCHOOL_HINT = { vgs: 'F.eks. Elvebakken vgs', uni: 'F.eks. UiO, NTNU eller BI' };
+    levels.forEach((n) => n.addEventListener('change', () => {
+      school.placeholder = SCHOOL_HINT[n.value];
+    }));
 
     const clear = () => {
       msg.textContent = '';
@@ -1006,20 +1011,23 @@
       const where = school.value.trim();
       const addr = email.value.trim();
       const text = why.value.trim();
+      const level = (levels.find((n) => n.checked) || {}).value;
+      if (!level) return fail('Velg om du går på videregående eller studerer.', levels[0]);
       if (!who) return fail('Skriv inn navnet ditt.', name);
-      if (!where) return fail('Skriv inn hvor du studerer.', school);
+      if (!where) return fail(level === 'vgs' ? 'Skriv inn hvilken skole du går på.' : 'Skriv inn hvor du studerer.', school);
       if (!EMAIL_RE.test(addr)) return fail(addr ? 'Skriv inn en gyldig e-postadresse.' : 'Skriv inn e-postadressen din.', email);
       if (!text) return fail('Skriv kort hvorfor du vil bli ambassadør.', why);
-      if (!student.checked) return fail('Du må studere nå og være 16 år eller eldre for å søke.', student);
+      if (!student.checked) return fail('Du må være 16 år eller eldre for å søke.', student);
       if (!consent.checked) return fail('Kryss av for at du vil ha e-post fra oss, ellers kan vi ikke svare på søknaden.', consent);
 
       const data = new FormData();
       data.set('EMAIL', addr);
       data.set('ROLE', 'ambassador');
-      data.set('COMPANY', ('ambassadør: ' + who + ' · ' + where).slice(0, 200));
+      data.set('COMPANY', ('ambassadør: ' + who + ' · ' + where + ' · ' + (level === 'vgs' ? 'VGS' : 'universitet/høyskole')).slice(0, 200));
       data.set('SOURCE', ('amb1: ' + text).slice(0, 200));
       data.set('AMB_NAVN', who);
       data.set('AMB_STUDIESTED', where);
+      data.set('AMB_NIVA', level);
       data.set('AMB_HVORFOR', text);
       const hp = $('input[name="nettsted"]', form).value;
 
