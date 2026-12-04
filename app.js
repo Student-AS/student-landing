@@ -685,7 +685,7 @@
         doneText.textContent = 'Skjemaet er ikke koblet til påmeldingen ennå, så ingenting er lagret.';
       } else if (CONFIG.doubleOptIn) {
         doneTitle.textContent = 'Nesten ferdig.';
-        doneText.textContent = 'Vi har sendt deg en e-post. Du står ikke på listen før du har trykket på lenken i den.';
+        doneText.textContent = 'Vi har sendt deg en e-post. Du står ikke på listen før du har trykket på lenken i den. Finner du den ikke innen 5 minutter, sjekk søppelpost eller spam.';
       }
       box.classList.add('is-done');
       done.focus({ preventScroll: true });
