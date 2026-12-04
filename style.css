@@ -2170,7 +2170,7 @@ html:not(.js) .hstep__name {
   align-items: center;
   gap: 10px;
   margin-top: 16px;
-  padding: 10px 16px 10px 12px;
+  padding: 10px 16px;
   border-radius: 999px;
   background: rgba(91, 46, 255, 0.08);
   color: var(--ink);
@@ -2194,14 +2194,6 @@ html:not(.js) .hstep__name {
 }
 .hero__draw:hover svg {
   transform: translateX(3px);
-}
-.hero__draw-dot {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--purple);
-  box-shadow: 0 0 0 4px rgba(91, 46, 255, 0.18);
 }
 
 .survey {
