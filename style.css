@@ -1292,6 +1292,31 @@ html:not(.js) .rule,
   color: var(--cream);
   background: var(--cream-14);
 }
+.footer__social {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+  list-style: none;
+}
+.footer__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--cream-14);
+  color: var(--cream);
+  transition: background .2s, color .2s;
+}
+.footer__social a:hover {
+  background: var(--cream);
+  color: var(--ink);
+}
+.footer__social svg {
+  width: 20px;
+  height: 20px;
+}
 .footer__legal {
   display: flex;
   flex-wrap: wrap;
