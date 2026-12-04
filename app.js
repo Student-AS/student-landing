@@ -747,6 +747,186 @@
     });
   });
 
+  /* ---------------- survey + MacBook Neo draw ----------------
+     Sent to the same Brevo form as the sign-up. That form only has the
+     fields EMAIL, ROLE, COMPANY and SOURCE, so the answers are packed:
+       ROLE     the answer to question 1 (elev, student, annet)
+       SOURCE   "undersokelse;b=…;u=…;d=…;f=…;t=…;p=…" (codes, max 200 chars)
+       COMPANY  "onske: …" the free-text wish (max 200 chars)
+     The SV_* fields are sent as well, so they are stored on their own as
+     soon as matching attributes are added to the Brevo form.
+     ------------------------------------------------------------------ */
+  const survey = $('[data-survey]');
+  if (survey) {
+    const form = $('form', survey);
+    const stepEls = $$('[data-sv-step]', survey);
+    const bar = $('[data-sv-bar]', survey);
+    const count = $('[data-sv-count]', survey);
+    const msg = $('[data-sv-msg]', survey);
+    const back = $('[data-sv-back]', survey);
+    const next = $('[data-sv-next]', survey);
+    const nextLabel = $('[data-sv-next-label]', survey);
+    const email = $('#sv-email', survey);
+    const age = $('#sv-age', survey);
+    const consent = $('#sv-ok', survey);
+    const terms = $('#sv-terms', survey);
+    const done = $('.survey__done', survey);
+    let cur = 0;
+
+    const values = (name) => $$('input[name="' + name + '"]:checked', form).map((i) => i.value);
+    const clear = () => {
+      msg.textContent = '';
+      $$('.is-error', survey).forEach((n) => n.classList.remove('is-error'));
+      $$('[aria-invalid]', survey).forEach((n) => n.removeAttribute('aria-invalid'));
+    };
+    const show = (i, focus) => {
+      cur = i;
+      stepEls.forEach((s, k) => s.classList.toggle('is-active', k === i));
+      const n = stepEls.length;
+      count.textContent = i + 1 + ' av ' + n;
+      bar.parentNode.style.setProperty('--p', ((i + 1) / n).toFixed(3));
+      bar.style.setProperty('--p', ((i + 1) / n).toFixed(3));
+      back.hidden = i === 0;
+      const last = i === n - 1;
+      nextLabel.textContent = last ? 'Bli med i trekningen' : 'Neste';
+      if (focus) {
+        const q = $('.sv-q', stepEls[i]);
+        q.setAttribute('tabindex', '-1');
+        q.focus({ preventScroll: true });
+        const top = survey.getBoundingClientRect().top;
+        if (top < 70) window.scrollBy({ top: top - 100, behavior: RM ? 'auto' : 'smooth' });
+      }
+    };
+
+    // ranking: number the picks in the order they are tapped, cap at data-max
+    const order = {};
+    stepEls.forEach((s) => {
+      const name = s.dataset.name;
+      const max = parseInt(s.dataset.max || '0', 10);
+      const rank = s.hasAttribute('data-rank');
+      if (!name) return;
+      order[name] = [];
+      s.addEventListener('change', (e) => {
+        clear();
+        const inp = e.target;
+        if (inp.type === 'checkbox') {
+          const list = order[name];
+          const at = list.indexOf(inp.value);
+          if (inp.checked && at < 0) list.push(inp.value);
+          if (!inp.checked && at > -1) list.splice(at, 1);
+          if (rank) {
+            $$('input', s).forEach((b) => {
+              const k = list.indexOf(b.value);
+              const sp = b.nextElementSibling;
+              if (k > -1) sp.setAttribute('data-rank', k + 1);
+              else sp.removeAttribute('data-rank');
+            });
+          }
+          if (max) {
+            const full = list.length >= max;
+            $$('input', s).forEach((b) => {
+              b.disabled = full && !b.checked;
+            });
+          }
+        } else if (inp.type === 'radio' && !RM) {
+          // single choice: move on by itself after a short beat
+          setTimeout(() => {
+            if (stepEls[cur] === s && cur < stepEls.length - 1) show(cur + 1, true);
+          }, 320);
+        }
+      });
+    });
+
+    const validStep = () => {
+      const s = stepEls[cur];
+      if (s.hasAttribute('data-final')) return true;
+      const min = parseInt(s.dataset.min || '0', 10);
+      const got = values(s.dataset.name).length;
+      if (got >= min) return true;
+      msg.textContent = min === 3 ? 'Velg tre, i den rekkefølgen du vil.' : 'Velg et svar for å gå videre.';
+      return false;
+    };
+
+    const pack = () => {
+      const f = (n, sep) => (n === 'SV_FUNKSJONER' ? order[n] : values(n)).join(sep || '+');
+      return [
+        'undersokelse',
+        'b=' + f('SV_BY'),
+        'u=' + f('SV_UTFORDRING'),
+        'd=' + f('SV_I_DAG'),
+        'f=' + f('SV_FUNKSJONER', '>'),
+        't=' + f('SV_TRYGGHET'),
+        'p=' + f('SV_BETALING'),
+      ].join(';').slice(0, 200);
+    };
+
+    const fail = (text, node) => {
+      msg.textContent = text;
+      if (node === email) email.closest('.signup__field').classList.add('is-error');
+      else node.closest('.consent').classList.add('is-error');
+      node.setAttribute('aria-invalid', 'true');
+      node.focus();
+    };
+
+    back.addEventListener('click', () => {
+      clear();
+      if (cur > 0) show(cur - 1, true);
+    });
+    [email, age, consent, terms].forEach((n) => n.addEventListener('input', clear));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clear();
+      if (!stepEls[cur].hasAttribute('data-final')) {
+        if (validStep()) show(cur + 1, true);
+        return;
+      }
+      const addr = email.value.trim();
+      if (!EMAIL_RE.test(addr)) return fail(addr ? 'Skriv inn en gyldig e-postadresse.' : 'Skriv inn e-postadressen din.', email);
+      if (!age.checked) return fail('Du må være 16 år eller eldre for å være med.', age);
+      if (!consent.checked) return fail('Kryss av for at du vil ha e-post fra oss. Vinneren kontaktes på e-post.', consent);
+      if (!terms.checked) return fail('Du må godta vilkårene for å være med i trekningen.', terms);
+
+      const wish = ($('#sv-wish', survey).value || '').trim();
+      const data = new FormData();
+      data.set('EMAIL', addr);
+      data.set('ROLE', values('SV_ROLLE')[0] || '');
+      data.set('SOURCE', pack());
+      data.set('COMPANY', wish ? ('onske: ' + wish).slice(0, 200) : '');
+      ['SV_ROLLE', 'SV_BY', 'SV_UTFORDRING', 'SV_I_DAG', 'SV_TRYGGHET', 'SV_BETALING'].forEach((n) => data.set(n, values(n).join(', ')));
+      data.set('SV_FUNKSJONER', order.SV_FUNKSJONER.join(', '));
+      data.set('SV_ONSKE', wish);
+      data.set('KONKURRANSE', 'macbook-neo-2027');
+      const hp = $('input[name="nettsted"]', form).value;
+
+      next.setAttribute('aria-busy', 'true');
+      try {
+        if (hp) {
+          // honeypot filled: silently drop
+        } else if (!CONFIG.endpoint) {
+          await new Promise((r) => setTimeout(r, 650));
+          $('[data-sv-done-text]', survey).textContent = 'Forhåndsvisning: skjemaet er ikke koblet til, så ingenting er lagret.';
+        } else if (CONFIG.mode === 'api') {
+          const res = await fetch(CONFIG.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+        } else {
+          data.set('OPT_IN', '1');
+          data.set('email_address_check', '');
+          data.set('locale', 'en');
+          await fetch(CONFIG.endpoint, { method: 'POST', body: data, mode: 'no-cors' });
+        }
+        survey.classList.add('is-done');
+        done.focus({ preventScroll: true });
+      } catch (err) {
+        msg.textContent = 'Noe gikk galt. Prøv igjen om litt.';
+      } finally {
+        next.removeAttribute('aria-busy');
+      }
+    });
+
+    show(0, false);
+  }
+
   /* "Bli partner": preselect the role in the closing form */
   $$('[data-pick-role]').forEach((a) => {
     a.addEventListener('click', () => {
