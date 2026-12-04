@@ -98,6 +98,7 @@
             <div><strong data-done-title>Takk. Du står på testlisten.</strong><span data-done-text>Du hører fra oss når appen er klar til testing.</span></div>
           </div>
         </div>
+        <a class="hero__draw" href="#konkurranse"><span class="hero__draw-dot" aria-hidden="true"></span><span>Svar på 8 spørsmål og bli med i trekningen av en <b>MacBook Neo</b></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </div>
       </div>
 
@@ -256,6 +257,154 @@
     </div>
   </section>
 
+  <!-- ============ Survey + draw ============ -->
+  <section class="survey" id="konkurranse" aria-labelledby="survey-title">
+    <div class="wrap survey__grid">
+      <div class="survey__intro">
+        <p class="eyebrow mono" data-reveal><b>konkurranse</b><i>:</i> 8 spørsmål</p>
+        <h2 class="h2" id="survey-title" data-lines>
+          <span class="line"><span class="line__in" style="--i:0">Hjelp oss å lage</span></span>
+          <span class="line"><span class="line__in" style="--i:1">appen. Vinn en</span></span>
+          <span class="line"><span class="line__in is-accent" style="--i:2">MacBook Neo.</span></span>
+        </h2>
+        <p class="survey__lede" data-reveal style="--i:1">Svar på åtte korte spørsmål og legg igjen e-posten din. Da er du med i trekningen, og svarene dine avgjør hva vi bygger først. Det tar under to minutter.</p>
+        <p class="survey__fine mono" data-reveal style="--i:2"><b>trekning</b><i>:</i> 1. mars 2027 · <a href="./vilkar.html">vilkår</a></p>
+      </div>
+
+      <div class="survey__card" data-survey data-reveal style="--i:1">
+        <div class="survey__top">
+          <span class="survey__count mono" data-sv-count>1 av 9</span>
+          <span class="survey__bar" aria-hidden="true"><i data-sv-bar></i></span>
+        </div>
+        <form class="survey__form" novalidate aria-label="Spørreundersøkelse og trekning av MacBook Neo" action="javascript:void(0)">
+
+          <fieldset class="sv-step is-active" data-sv-step data-min="1" data-name="SV_ROLLE">
+            <legend class="sv-q">Hvem er du?</legend>
+            <div class="sv-opts">
+              <label class="sv-opt"><input type="radio" name="SV_ROLLE" value="elev"><span>Elev på VG3</span></label>
+              <label class="sv-opt"><input type="radio" name="SV_ROLLE" value="student"><span>Student</span></label>
+              <label class="sv-opt"><input type="radio" name="SV_ROLLE" value="annet"><span>Annet</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="sv-step" data-sv-step data-min="1" data-name="SV_BY">
+            <legend class="sv-q">Hvor skal du studere eller bo neste høst?</legend>
+            <div class="sv-opts">
+              <label class="sv-opt"><input type="radio" name="SV_BY" value="oslo"><span>Oslo</span></label>
+              <label class="sv-opt"><input type="radio" name="SV_BY" value="bergen"><span>Bergen</span></label>
+              <label class="sv-opt"><input type="radio" name="SV_BY" value="trondheim"><span>Trondheim</span></label>
+              <label class="sv-opt"><input type="radio" name="SV_BY" value="annet"><span>Et annet sted</span></label>
+              <label class="sv-opt"><input type="radio" name="SV_BY" value="vet-ikke"><span>Vet ikke ennå</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="sv-step" data-sv-step data-min="1" data-max="2" data-name="SV_UTFORDRING">
+            <legend class="sv-q">Hva blir vanskeligst når du starter som student?</legend>
+            <p class="sv-hint">Velg opptil to.</p>
+            <div class="sv-opts">
+              <label class="sv-opt"><input type="checkbox" name="SV_UTFORDRING" value="bolig"><span>Finne bolig</span></label>
+              <label class="sv-opt"><input type="checkbox" name="SV_UTFORDRING" value="bofelle"><span>Finne noen å bo med</span></label>
+              <label class="sv-opt"><input type="checkbox" name="SV_UTFORDRING" value="venner"><span>Bli kjent med folk</span></label>
+              <label class="sv-opt"><input type="checkbox" name="SV_UTFORDRING" value="skjer"><span>Vite hva som skjer</span></label>
+              <label class="sv-opt"><input type="checkbox" name="SV_UTFORDRING" value="okonomi"><span>Økonomi og tilbud</span></label>
+              <label class="sv-opt"><input type="checkbox" name="SV_UTFORDRING" value="jobb"><span>Finne deltidsjobb</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="sv-step" data-sv-step data-min="1" data-name="SV_I_DAG">
+            <legend class="sv-q">Hva bruker du i dag for å løse dette?</legend>
+            <p class="sv-hint">Velg alt som passer.</p>
+            <div class="sv-opts">
+              <label class="sv-opt"><input type="checkbox" name="SV_I_DAG" value="finn"><span>Finn.no</span></label>
+              <label class="sv-opt"><input type="checkbox" name="SV_I_DAG" value="facebook"><span>Facebook-grupper</span></label>
+              <label class="sv-opt"><input type="checkbox" name="SV_I_DAG" value="venner"><span>Venner og kjente</span></label>
+              <label class="sv-opt"><input type="checkbox" name="SV_I_DAG" value="samskipnad"><span>Studentsamskipnaden</span></label>
+              <label class="sv-opt"><input type="checkbox" name="SV_I_DAG" value="snap-insta"><span>Snapchat eller Instagram</span></label>
+              <label class="sv-opt"><input type="checkbox" name="SV_I_DAG" value="ingenting"><span>Ingenting ennå</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="sv-step" data-sv-step data-min="3" data-max="3" data-rank data-name="SV_FUNKSJONER">
+            <legend class="sv-q">Hva ville du brukt mest?</legend>
+            <p class="sv-hint">Trykk på tre, i rekkefølge. Den første er viktigst.</p>
+            <div class="sv-opts">
+              <label class="sv-opt"><input type="checkbox" name="SV_FUNKSJONER" value="bofelle"><span>Finne noen å bo med</span></label>
+              <label class="sv-opt"><input type="checkbox" name="SV_FUNKSJONER" value="bolig"><span>Ledige rom</span></label>
+              <label class="sv-opt"><input type="checkbox" name="SV_FUNKSJONER" value="folk"><span>Folk fra samme studium</span></label>
+              <label class="sv-opt"><input type="checkbox" name="SV_FUNKSJONER" value="chat"><span>Chat før studiestart</span></label>
+              <label class="sv-opt"><input type="checkbox" name="SV_FUNKSJONER" value="arrangementer"><span>Fadderuka og arrangementer</span></label>
+              <label class="sv-opt"><input type="checkbox" name="SV_FUNKSJONER" value="tilbud"><span>Studenttilbud</span></label>
+              <label class="sv-opt"><input type="checkbox" name="SV_FUNKSJONER" value="guide"><span>Guide til studiestart</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="sv-step" data-sv-step data-min="1" data-name="SV_TRYGGHET">
+            <legend class="sv-q">Hva er viktigst for at du stoler på appen?</legend>
+            <div class="sv-opts">
+              <label class="sv-opt"><input type="radio" name="SV_TRYGGHET" value="verifisert"><span>Bare ekte elever og studenter</span></label>
+              <label class="sv-opt"><input type="radio" name="SV_TRYGGHET" value="blokkere"><span>At jeg kan rapportere og blokkere</span></label>
+              <label class="sv-opt"><input type="radio" name="SV_TRYGGHET" value="ikke-dating"><span>At det ikke er en datingapp</span></label>
+              <label class="sv-opt"><input type="radio" name="SV_TRYGGHET" value="personvern"><span>Personvern, lite data delt</span></label>
+              <label class="sv-opt"><input type="radio" name="SV_TRYGGHET" value="anbefalt"><span>At venner bruker den</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="sv-step" data-sv-step data-min="1" data-name="SV_BETALING">
+            <legend class="sv-q">Hva ville du maks betalt i måneden for ekstra funksjoner?</legend>
+            <div class="sv-opts">
+              <label class="sv-opt"><input type="radio" name="SV_BETALING" value="0"><span>Ingenting, den må være gratis</span></label>
+              <label class="sv-opt"><input type="radio" name="SV_BETALING" value="u50"><span>Under 50 kr</span></label>
+              <label class="sv-opt"><input type="radio" name="SV_BETALING" value="50-100"><span>50–100 kr</span></label>
+              <label class="sv-opt"><input type="radio" name="SV_BETALING" value="o100"><span>Over 100 kr</span></label>
+              <label class="sv-opt"><input type="radio" name="SV_BETALING" value="kommer-an"><span>Kommer an på hva jeg får</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="sv-step" data-sv-step data-min="0" data-name="SV_ONSKE">
+            <legend class="sv-q"><label for="sv-wish">Hvis du kunne ønske deg én ting fra en studentapp, hva ville det vært?</label></legend>
+            <p class="sv-hint">Valgfritt.</p>
+            <textarea class="sv-text" id="sv-wish" name="SV_ONSKE" rows="4" maxlength="190" placeholder="Skriv fritt …"></textarea>
+          </fieldset>
+
+          <fieldset class="sv-step" data-sv-step data-final>
+            <legend class="sv-q">Siste steg: bli med i trekningen.</legend>
+            <div class="signup__field sv-email">
+              <label class="sr-only" for="sv-email">E-postadressen din</label>
+              <input class="signup__input" id="sv-email" type="email" name="EMAIL" autocomplete="email" inputmode="email" placeholder="navn@eksempel.no">
+            </div>
+            <div class="consents">
+              <label class="consent" for="sv-age">
+                <input id="sv-age" type="checkbox" name="ALDER16" value="ja">
+                <span>Jeg er 16 år eller eldre. Er jeg under 18, har en foresatt sagt ja.</span>
+              </label>
+              <label class="consent" for="sv-ok">
+                <input id="sv-ok" type="checkbox" name="SAMTYKKE" value="ja">
+                <span>Ja, jeg vil ha e-post fra student: om lanseringen og invitasjon til å teste appen.</span>
+              </label>
+              <label class="consent" for="sv-terms">
+                <input id="sv-terms" type="checkbox" name="VILKAR" value="ja">
+                <span>Jeg godtar <a href="./vilkar.html" target="_blank" rel="noopener">vilkårene for trekningen</a>.</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="signup__hp" aria-hidden="true"><label>Ikke fyll ut dette feltet<input type="text" name="nettsted" tabindex="-1" autocomplete="off" value=""></label></div>
+          <p class="signup__msg" data-sv-msg role="alert"></p>
+          <div class="sv-nav">
+            <button class="sv-back" type="button" data-sv-back>Tilbake</button>
+            <button class="signup__btn" type="submit" data-sv-next><span data-sv-next-label>Neste</span><span class="signup__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+          </div>
+          <p class="signup__note">Én deltakelse per e-postadresse. Svarene brukes bare til å utvikle appen. <a href="./personvern.html">Personvern</a></p>
+        </form>
+        <div class="survey__done" role="status" aria-live="polite" tabindex="-1">
+          <span class="signup__check"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11.5l4 4 8-9"/></svg></span>
+          <strong data-sv-done-title>Takk for svarene.</strong>
+          <p data-sv-done-text>Vi har sendt deg en e-post. Trykk på lenken i den for å bekrefte, så er du med i trekningen og på testlisten.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ For partners ============ -->
   <section class="forp" id="partnere" aria-labelledby="forp-title">
     <div class="wrap forp__grid">
@@ -396,6 +545,8 @@
         <li><a href="#appen">Appen</a></li>
         <li><a href="#trygghet">Trygghet</a></li>
         <li><a href="#partnere">Partnere</a></li>
+        <li><a href="#konkurranse">Vinn en MacBook Neo</a></li>
+        <li><a href="./vilkar.html">Vilkår for trekningen</a></li>
         <li><a href="./personvern.html">Personvern</a></li>
         <li><a href="mailto:hei@student.as">Kontakt</a></li>
       </ul>
