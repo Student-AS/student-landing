@@ -99,7 +99,7 @@
             <div><strong data-done-title>Takk. Du står på testlisten.</strong><span data-done-text>Du hører fra oss når appen er klar til testing.</span></div>
           </div>
         </div>
-        <a class="hero__draw" href="#undersokelse"><span>Har du 2 minutter? <b>Hjelp oss å lage appen</b></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="hero__draw" href="#undersokelse"><span>Har du 2 minutter? <b>Vinn en MacBook&nbsp;Neo</b></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </div>
       </div>
 
@@ -389,6 +389,29 @@
           <span class="line"><span class="line__in is-accent" style="--i:1">appen du trenger.</span></span>
         </h2>
         <p class="survey__lede" data-reveal style="--i:1">Svar på noen korte spørsmål om hvordan du faktisk gjør ting i dag. Svarene avgjør hva vi bygger først. Det finnes ingen riktige svar.</p>
+
+        <aside class="prize" aria-labelledby="prize-title" data-reveal style="--i:2">
+          <img class="prize__img" src="./assets/prize/macbook-neo-600.webp" srcset="./assets/prize/macbook-neo-600.webp 600w, ./assets/prize/macbook-neo-840.webp 840w" sizes="(max-width: 900px) 78vw, 400px" width="840" height="504" alt="MacBook Neo i sølv, åpen og sett forfra" loading="lazy" decoding="async">
+          <p class="prize__kicker mono">premie</p>
+          <h3 class="prize__title" id="prize-title">Vinn en MacBook Neo</h3>
+          <p class="prize__text">Vi trekker én vinner blant dem som svarer, på dagen appen lanseres.</p>
+          <ol class="prize__steps" role="list">
+            <li><span class="mono">1</span><span>Svar ærlig på undersøkelsen.</span></li>
+            <li><span class="mono">2</span><span>Meld deg på med e-postadressen din i siste steg, og bekreft den.</span></li>
+            <li><span class="mono">3</span><span>Følg <a href="https://www.instagram.com/studentnorge/" target="_blank" rel="noopener">@studentnorge</a> på Instagram.</span></li>
+          </ol>
+          <details class="prize__terms">
+            <summary>Vilkår for trekningen</summary>
+            <div class="prize__fine">
+              <p><b>Arrangør:</b> Student AS, org.nr. 938 525 285, <a href="mailto:hei@student.as">hei@student.as</a>.</p>
+              <p><b>Premie:</b> én MacBook Neo 13-tommer, 256 GB, verdi ca. kr 8 990. Premien kan ikke byttes i penger. Vi sender den gratis til vinneren i Norge.</p>
+              <p><b>Slik deltar du:</b> Svar ærlig på hele undersøkelsen, meld deg på med e-postadressen din og bekreft den med lenken i e-posten du får, og følg @studentnorge på Instagram. Når du melder deg på, får du også nyheter om appen på e-post. Du kan melde deg av når som helst, men melder du deg av før trekningen, er du ikke med. Du trenger ikke å kjøpe noe. Én deltakelse per person. Åpenbart useriøse svar er ikke med i trekningen.</p>
+              <p><b>Hvem kan delta:</b> Du må bo i Norge og være 16 år eller eldre.</p>
+              <p><b>Trekning:</b> Vinneren trekkes tilfeldig på lanseringsdagen for appen, blant dem som da oppfyller vilkårene. Du må ha svart og bekreftet e-postadressen før lanseringsdagen. Vinneren får beskjed på e-post, må vise at hen følger @studentnorge og må svare innen 14 dager. Ellers trekker vi en ny vinner. Vi deler ikke navnet til vinneren uten at hen sier ja.</p>
+              <p>Apple er ikke deltaker i eller sponsor av denne trekningen. Trekningen er ikke sponset, støttet eller administrert av, eller knyttet til, Instagram eller Meta, og deltakerne fritar Instagram for ethvert ansvar. Se også <a href="./personvern.html">personvern</a>.</p>
+            </div>
+          </details>
+        </aside>
       </div>
 
       <div class="survey__card" data-survey data-reveal style="--i:1">
@@ -516,7 +539,7 @@
           </fieldset>
           <fieldset class="sv-step" data-sv-step data-final>
             <legend class="sv-q">Siste steg: send svarene.</legend>
-            <p class="sv-hint">Du kommer også på testlisten og får prøve appen før alle andre.</p>
+            <p class="sv-hint">Du kommer også på testlisten og får prøve appen før alle andre. For å være med i trekningen av en MacBook Neo må du bekrefte e-postadressen og følge @studentnorge på Instagram.</p>
             <div class="signup__field sv-email">
               <label class="sr-only" for="sv-email">E-postadressen din</label>
               <input class="signup__input" id="sv-email" type="email" name="EMAIL" autocomplete="email" inputmode="email" placeholder="navn@eksempel.no">
@@ -543,12 +566,14 @@
             <button class="sv-back" type="button" data-sv-back>Tilbake</button>
             <button class="signup__btn" type="submit" data-sv-next><span data-sv-next-label>Neste</span><span class="signup__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
           </div>
-          <p class="signup__note">Svarene brukes bare til å utvikle appen. <a href="./personvern.html">Personvern</a></p>
+          <p class="signup__note">Svarene brukes bare til å utvikle appen, og e-postadressen til trekningen. <a href="./personvern.html">Personvern</a></p>
         </form>
         <div class="survey__done" role="status" aria-live="polite" tabindex="-1">
           <span class="signup__check"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11.5l4 4 8-9"/></svg></span>
           <strong data-sv-done-title>Takk for svarene.</strong>
           <p data-sv-done-text>Vi har sendt deg en e-post. Trykk på lenken i den for å bekrefte, så står du på testlisten. Finner du den ikke etter fem minutter, sjekk søppelposten.</p>
+          <p class="survey__prize">Vil du være med i trekningen av en MacBook Neo? Bekreft e-postadressen og følg oss på Instagram.</p>
+          <a class="btn btn--ink" href="https://www.instagram.com/studentnorge/" target="_blank" rel="noopener">Følg @studentnorge <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </div>
       </div>
     </div>
